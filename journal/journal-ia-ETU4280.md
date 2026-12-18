@@ -23,9 +23,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 11h09| Claude sonnet5.5|Impossible de rebaser sur de multiples branches|gardée|git config --unset-all branch.main.merge git branch --set-upstream-to=origin/main main git pull|Pull a marché|81f7e58|
 | 2 |11h20|Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d'un peu plus simple|non verifié encore (attente route)|`1fd979e`|
 | 3 |11h25 |Claude sonnet5.5|id <> :ignore ,je ne comprends pas ça|gardée| | |`1fd979e` |
-| 4 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
-| 5 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
-| 6 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 4 |13h15|Codex| IL a aidé pour l'écriture de Remise.php et à traduire les règles R8 à R10 | gardér | |non verifié encore (attente route)|`98993c9`|
+| 5 |13h39|Codex| âche 2.4 : calcul de la taxe et de l’acompte L’IA a aidé à écrire `src/TaxeAcompte.php` selon R11–R12.|gardée ||non verifié encore (attente route)|``|
 | 7 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
 
 ## Bilan personnel (trois à cinq lignes)
