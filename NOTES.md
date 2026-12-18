@@ -1,13 +1,13 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RAKOTOZAFY Bakonimpiaro et HASIKOLOINJANAHARY Edinah
+**Groupe / classe :** Groupe B / INFO-P18
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 |Mpiaro|Edinah|
 | 2 | | |
 | 3 | | |
 
@@ -19,7 +19,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 |R1|Arrivée le 30 février 2027, une date qui n'existe pas|Refus « date invalide », et seul ce refus s'affiche (§ 2.4). Le format est contrôlé par expression régulière, puis l'existence de la date par checkdate|Requête curl avec arrivee=2027-02-30 (le champ date du navigateur l'empêche)|
 
 ## Table de décision de l'annulation
 
