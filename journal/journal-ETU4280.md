@@ -21,7 +21,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 |11h39|1|1.2, ajout Disponibilite.php(comptage conflit)|`1fd979e`|Séjour du 10 au 12 janvier, chevauche une réservation confirmée : 1 conflit, donc occupé.|Pas encore verifié , attente /devis de 1.3 de Mpiaro|
 | 2 |12h32|1|Remplissage tableau de chevauchement à la main & réponse à la question 1 |`6356125` | | |
-| 3 | | | | | | |
+| 3 |13h39|2|Calcul des remises de durée et de fidélité (R8–R10) | `98993c9` | Non vérifié | Branchement à `/devis` en attente du calcul des tarifs |
+| 4 |13h58|2|Calcul de la taxe de séjour et de l’acompte (R11–R12) | `0bcacd0` | Non vérifié | Branchement à `/devis` et vérification des exemples à faire |
+| 5 |14h40|2|Complément de /devis por les calculs de remise , taxe et sejour  | `8cc2bd5` |  vérifié | Tout a marché |
+
 
 ## Relectures croisées
 
@@ -29,8 +32,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
+| 1 |4ec09b9| Relecture de `Validation.php` et de la route `/devis` : rien à signaler. | — || 2 | | | |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
@@ -38,5 +40,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | 05a810e |
 | 3 | `niveau-3` | |
