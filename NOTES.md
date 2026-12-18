@@ -34,6 +34,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 Un exemple de la vie réelle : le sejour d un client se met fin aujourd hui , cela veut dire qu il ne va plus occupé le bungalow cette nuit. De ce fait, c est acceptable si un nouveau client occupe la même bungalow à partir d aujourd'hui car bungalow libre le soir.
 3. Dans l’exemple C, la remise fidélité est applicable mais écartée au profit de la remise plus forte, tandis que dans l’exemple E, elle est inapplicable car le séjour comprend une nuit de haute saison.
 
+6. On conserve une réservation annulée avec le statut ANNULEE au lieu de la supprimer. Sinon, on perd son historique ainsi que les informations de paiement et d’annulation, comme l’acompte versé, la pénalité et le remboursement.
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
