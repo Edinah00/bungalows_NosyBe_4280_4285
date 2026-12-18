@@ -32,6 +32,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 11 | 14h00 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 2.2 (séjour minimal, R7), générer `Tarif::sejourMinimal` et expliquer les grandes lignes | gardée  | À compléter | À compléter | `0abf4f9` |
 | 12 | 14h13 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 2.5 (route `POST /devis`, appel du séjour minimal), générer le code et le fusionner avec la version de `public/index.php` d'Edinah | gardée | À compléter | cas du séjour minimal et cumul avec « occupé » testés sur la page | `f4a44a0` |
 | 13 | 15h30 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 3.1 (table de décision de l'annulation, R13, R14) et proposer le contenu à mettre dans `NOTES.md` | Modifiée | Table adaptée au squelette existant de `NOTES.md` ; cas aux bornes gardés pour la phase de test (3.8) | Chiffres recalculés à la main (30 % de 456 000 = 136 800 ; 70 % = 319 200 ; 70 % de 1 458 000 = 1 020 600) | `a010b33` |
+| 15 | 15h38 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 3.2 (annulation, R13, R14), générer `src/Annulation.php` et expliquer les grandes lignes | gardée | À compléter | Test de `pourcentage` et `montants` aux bornes (14/13, 27 en haute saison) ; Rakoto : 136 800 de pénalité, 200 de remboursement | `f2fce2f` |
 
 ## Bilan personnel (trois à cinq lignes)
 
