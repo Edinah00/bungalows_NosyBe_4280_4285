@@ -13,6 +13,7 @@ use Bungalows\Reservation;
 use Bungalows\TaxeAcompte;
 use Bungalows\Tarif;
 use Bungalows\Validation;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -185,6 +186,27 @@ Flight::route('POST /reserver', function () {
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
+//   POST /reserver       enregistre la réservation
+// Niveau 3 : annulation (R13, R14). La « date du jour » du formulaire est la date d'annulation.
+Flight::route('POST /annuler/@id', function ($id) {
+    $res = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+
+    if ($res['erreurs'] !== []) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $res['erreurs'])]]);
+        return;
+    }
+
+    $texte = sprintf(
+        'Réservation %d annulée (%d jours avant l\'arrivée, pénalité %d %%). Pénalité : %s Ar, remboursement : %s Ar, reste dû : %s Ar.',
+        (int) $id,
+        $res['jours_avant'],
+        $res['pourcentage'],
+        number_format($res['penalite'], 0, ',', ' '),
+        number_format($res['remboursement'], 0, ',', ' '),
+        number_format($res['reste_du'], 0, ',', ' ')
+    );
+    page(['message' => ['type' => 'ok', 'texte' => $texte]]);
+});
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
