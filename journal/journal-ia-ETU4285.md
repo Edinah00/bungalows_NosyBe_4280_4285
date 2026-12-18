@@ -30,6 +30,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 9 | 13h35 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les étapes de fin de niveau (relecture croisée, étiquette `niveau-1`, `git push --tags`) et l'usage de la branche `dev` | Gardée | Aucune : explication seulement | À compléter (étiquette visible sur le dépôt en ligne) | Aucun (pas de code) |
 | 10 | 13h40 | Claude (Anthropic), Claude Sonnet 5.5 | Choisir les signatures de `Tarif` à convenir avec Edinah, expliquer les attentes de la tâche 2.1, générer `src/Tarif.php` et expliquer les grandes lignes | gardée | À compléter | À compléter| `45a261f` |
 | 11 | 14h00 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 2.2 (séjour minimal, R7), générer `Tarif::sejourMinimal` et expliquer les grandes lignes | gardée  | À compléter | À compléter | `0abf4f9` |
+| 12 | 14h13 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 2.5 (route `POST /devis`, appel du séjour minimal), générer le code et le fusionner avec la version de `public/index.php` d'Edinah | gardée | À compléter | cas du séjour minimal et cumul avec « occupé » testés sur la page | `f4a44a0` |
+
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
