@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Bungalow;
+use Bungalows\Disponibilite;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -54,12 +55,13 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// Niveau 1 : contrôle de la demande (R1, R3, R4) puis disponibilité (R2, à brancher).
+// Niveau 1 : contrôle de la demande (R1, R3, R4) puis disponibilité (R2).
 Flight::route('POST /devis', function () {
     $saisie = demande();
     $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
 
-    $capacite = Bungalow::capacite(Base::ouvrir(), $saisie['id_bungalow']);
+    $capacite = Bungalow::capacite($db, $saisie['id_bungalow']);
     $erreurs = Validation::controler(
         $saisie['arrivee'],
         $saisie['depart'],
@@ -70,7 +72,18 @@ Flight::route('POST /devis', function () {
     );
 
     if ($erreurs === []) {
-        // À BRANCHER (Edinah) : contrôle de la disponibilité (R2).
+        if (!Disponibilite::estDisponible(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        )) {
+            page([
+                'saisie' => $saisie,
+                'message' => ['type' => 'erreur', 'texte' => 'Bungalow occupé ou fermé sur ces dates.'],
+            ]);
+            return;
+        }
         // Le séjour minimal (R7) et le devis viendront au niveau 2.
         page(['saisie' => $saisie, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
         return;

@@ -1,8 +1,9 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+
+**Nom et prénom :** HASIKOLOINJANAHARY Edinah
+**Numéro étudiant :** ETU4280
+**Binôme avec :** RAKOTOZAFY Bakonimpiaro (ETU4285)
 
 ## Règle
 
@@ -19,9 +20,13 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h09| Claude sonnet5.5|Impossible de rebaser sur de multiples branches|gardée|git config --unset-all branch.main.merge git branch --set-upstream-to=origin/main main git pull|Pull a marché|81f7e58|
+| 2 |11h20|Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d'un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 3 |11h25 |Claude sonnet5.5|id <> :ignore ,je ne comprends pas ça|gardée| | |`1fd979e` |
+| 4 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 5 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 6 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 7 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
 
 ## Bilan personnel (trois à cinq lignes)
 
