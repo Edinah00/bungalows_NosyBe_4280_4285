@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Bungalow;
 use Bungalows\Disponibilite;
+use Bungalows\Tarif;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -53,9 +54,22 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
+/**
+ * Liste des nuits d'un séjour (dates AAAA-MM-JJ valides) : le jour du départ n'est pas une nuit.
+ * Si Dates.php fournit déjà cette liste, remplacer le corps par un appel à cette fonction.
+ */
+function nuitsDuSejour(string $arrivee, string $depart): array
+{
+    $nuits = [];
+    for ($j = new DateTimeImmutable($arrivee); $j < new DateTimeImmutable($depart); $j = $j->modify('+1 day')) {
+        $nuits[] = $j->format('Y-m-d');
+    }
+    return $nuits;
+}
+
 Flight::route('GET /', fn () => page());
 
-// Niveau 1 : contrôle de la demande (R1, R3, R4) puis disponibilité (R2).
+// Niveau 1 : contrôle de la demande (R1, R3, R4). Niveau 2 : séjour minimal (R7), puis devis.
 Flight::route('POST /devis', function () {
     $saisie = demande();
     $jour = jourDuFormulaire();
@@ -71,20 +85,27 @@ Flight::route('POST /devis', function () {
         $jour
     );
 
+    // Séjour minimal (R7) et disponibilité (R2) : seulement si la demande est valide.
+    // Les deux refus peuvent s'afficher ensemble (§ 2.4).
     if ($erreurs === []) {
+        $nuits = nuitsDuSejour($saisie['arrivee'], $saisie['depart']);
+        $minimum = Tarif::sejourMinimal($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = "Séjour minimal : $minimum nuits pour ces dates.";
+        }
+
         if (!Disponibilite::estDisponible(
             $db,
             $saisie['id_bungalow'],
             $saisie['arrivee'],
             $saisie['depart']
         )) {
-            page([
-                'saisie' => $saisie,
-                'message' => ['type' => 'erreur', 'texte' => 'Bungalow occupé ou fermé sur ces dates.'],
-            ]);
-            return;
+            $erreurs[] = 'Bungalow occupé ou fermé sur ces dates.';
         }
-        // Le séjour minimal (R7) et le devis viendront au niveau 2.
+    }
+
+    if ($erreurs === []) {
+        // Le devis (R5, R6, R8 à R12) sera ajouté ici par Edinah.
         page(['saisie' => $saisie, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
         return;
     }
