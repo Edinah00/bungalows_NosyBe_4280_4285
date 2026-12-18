@@ -9,6 +9,7 @@ use Bungalows\Bungalow;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\Remise;
+use Bungalows\Reservation;
 use Bungalows\TaxeAcompte;
 use Bungalows\Tarif;
 use Bungalows\Validation;
@@ -57,26 +58,19 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
-
-// Niveau 1 : contrôle de la demande (R1, R3, R4). Niveau 2 : séjour minimal (R7), puis devis.
-Flight::route('POST /devis', function () {
-    $saisie = demande();
-    $jour = jourDuFormulaire();
-    $db = Base::ouvrir();
-
-    $capacite = Bungalow::capacite($db, $saisie['id_bungalow']);
+/** Valide la demande et recalcule le devis côté serveur. */
+function calculerDevis(PDO $db, array $saisie, string $jour, bool $verifierDisponibilite = true): array
+{
     $erreurs = Validation::controler(
         $saisie['arrivee'],
         $saisie['depart'],
         $saisie['adultes'],
         $saisie['enfants'],
-        $capacite,
+        Bungalow::capacite($db, $saisie['id_bungalow']),
         $jour
     );
 
-    // Séjour minimal (R7) et disponibilité (R2) : seulement si la demande est valide.
-    // Les deux refus peuvent s'afficher ensemble (§ 2.4).
+    $nuits = [];
     if ($erreurs === []) {
         $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
         $minimum = Tarif::sejourMinimal($nuits);
@@ -84,7 +78,7 @@ Flight::route('POST /devis', function () {
             $erreurs[] = "Séjour minimal : $minimum nuits pour ces dates.";
         }
 
-        if (!Disponibilite::estDisponible(
+        if ($verifierDisponibilite && !Disponibilite::estDisponible(
             $db,
             $saisie['id_bungalow'],
             $saisie['arrivee'],
@@ -94,42 +88,34 @@ Flight::route('POST /devis', function () {
         }
     }
 
-    if ($erreurs === []) {
-        $bungalow = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
-        $bungalow->execute(['id' => $saisie['id_bungalow']]);
-        $prixBase = (int) $bungalow->fetchColumn();
+    if ($erreurs !== []) {
+        return ['erreurs' => $erreurs];
+    }
 
-        $detail = [];
-        $sousTotal = 0;
-        $hauteSaison = false;
-        foreach ($nuits as $nuit) {
-            $prix = Tarif::prixNuit($prixBase, $nuit);
-            $detail[] = [$nuit, $prix];
-            $sousTotal += $prix;
-            $hauteSaison = $hauteSaison || Tarif::estHauteSaison($nuit);
-        }
+    $requete = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
+    $requete->execute(['id' => $saisie['id_bungalow']]);
+    $prixBase = (int) $requete->fetchColumn();
 
-        $remise = Remise::calculer(
-            $db,
-            $saisie['email'],
-            $jour,
-            count($nuits),
-            $sousTotal,
-            $hauteSaison
-        );
-        $net = $sousTotal - $remise['montant'];
-        $frais = TaxeAcompte::calculer(
-            count($nuits),
-            $saisie['adultes'],
-            $net,
-            $saisie['arrivee'],
-            $jour
-        );
+    $detail = [];
+    $sousTotal = 0;
+    $hauteSaison = false;
+    foreach ($nuits as $nuit) {
+        $prix = Tarif::prixNuit($prixBase, $nuit);
+        $detail[] = [$nuit, $prix];
+        $sousTotal += $prix;
+        $hauteSaison = $hauteSaison || Tarif::estHauteSaison($nuit);
+    }
 
-        $libelleRemise = $remise['type'] === 'aucune'
-            ? 'Remise (aucune, 0 %)'
-            : sprintf('Remise (%s, %d %%)', $remise['type'], $remise['pourcentage']);
-        $lignes = [
+    $remise = Remise::calculer($db, $saisie['email'], $jour, count($nuits), $sousTotal, $hauteSaison);
+    $net = $sousTotal - $remise['montant'];
+    $frais = TaxeAcompte::calculer(count($nuits), $saisie['adultes'], $net, $saisie['arrivee'], $jour);
+    $libelleRemise = $remise['type'] === 'aucune'
+        ? 'Remise (aucune, 0 %)'
+        : sprintf('Remise (%s, %d %%)', $remise['type'], $remise['pourcentage']);
+
+    return [
+        'erreurs' => [],
+        'lignes' => [
             ['Nombre de nuits', (string) count($nuits)],
             ['Sous-total', $sousTotal],
             [$libelleRemise, -$remise['montant']],
@@ -137,24 +123,68 @@ Flight::route('POST /devis', function () {
             ['Taxe de séjour (à payer sur place)', $frais['taxe']],
             ['Total', $frais['total']],
             ['Acompte (à payer en ligne)', $frais['acompte']],
-        ];
+        ],
+        'detail' => $detail,
+        'reservable' => true,
+        'net' => $net,
+        'taxe' => $frais['taxe'],
+        'acompte' => $frais['acompte'],
+    ];
+}
 
-        page([
-            'saisie' => $saisie,
-            'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
-            'resultat' => [
-                'lignes' => $lignes,
-                'detail' => $detail,
-            ],
-        ]);
+Flight::route('GET /', fn () => page());
+
+Flight::route('POST /devis', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $resultat = calculerDevis(Base::ouvrir(), $saisie, $jour);
+
+    page([
+        'saisie' => $saisie,
+        'resultat' => $resultat,
+        'message' => $resultat['erreurs'] === []
+            ? ['type' => 'ok', 'texte' => 'Demande acceptable.']
+            : null,
+    ]);
+});
+
+// Revalide et recalcule le devis avant l'insertion, sans faire confiance au navigateur.
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    // Le contrôle final de disponibilité est fait sous BEGIN IMMEDIATE dans Reservation.
+    $resultat = calculerDevis($db, $saisie, $jour, false);
+    if ($resultat['erreurs'] !== []) {
+        page(['saisie' => $saisie, 'resultat' => $resultat]);
         return;
     }
 
-    page(['saisie' => $saisie, 'resultat' => ['erreurs' => $erreurs]]);
+    try {
+        $id = Reservation::enregistrer(
+            $db,
+            $saisie,
+            $resultat['net'],
+            $resultat['taxe'],
+            $resultat['acompte'],
+            $jour
+        );
+    } catch (\RuntimeException $erreur) {
+        $resultat['reservable'] = false;
+        $resultat['erreurs'][] = $erreur->getMessage();
+        page(['saisie' => $saisie, 'resultat' => $resultat]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'message' => ['type' => 'ok', 'texte' => "Réservation n°$id confirmée. Acompte enregistré."],
+        'resultat' => ['lignes' => $resultat['lignes'], 'detail' => $resultat['detail']],
+    ]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
