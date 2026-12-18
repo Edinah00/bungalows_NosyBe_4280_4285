@@ -24,11 +24,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 |13h39|2|Calcul des remises de durée et de fidélité (R8–R10) | `98993c9` | tout vérifié | tout est déjà ok |
 | 4 |13h58|2|Calcul de la taxe de séjour et de l’acompte (R11–R12) | `0bcacd0` | Tout verifié | tout est déjà ok |
 | 5 |14h40|2|Complément de /devis por les calculs de remise , taxe et sejour  | `8cc2bd5` |  vérifié | Tout a marché |
-| 6 |15h08|3| Ajout de la réservation transactionnelle (BEGIN IMMEDIATE) | `7c3f350` |  vérifié | Branchement à la route /reserver et essai de double réservation à faire |
-| 7 |15h19|3| Mis en place route POST/reserver  | `a5e3227` |  vérifié ||
-| 8 |15h26|3| Verification que la requete filtre bien (sejour anuulé et future)  | `e86b981` |  vérifié dans remise.php |1 seul sejour  terminé est compté|
-| 9 |15h26|3| Création concurrence.php  pour montrer les deux scenarios | `85311ba` | (a) sans verrou, la double réservation passe ; (b) avec `BEGIN IMMEDIATE`, la seconde est refusée  ||
-
+| 6 |14h46|2| Reponse question 3 | `05a810e` | ||
+| 7 |15h08|3| Ajout de la réservation transactionnelle (BEGIN IMMEDIATE) | `7c3f350` |  vérifié | Branchement à la route /reserver et essai de double réservation à faire |
+| 8 |15h19|3| Mis en place route POST/reserver  | `a5e3227` |  vérifié ||
+| 9 |15h26|3| Verification que la requete filtre bien (sejour anuulé et future)  | `e86b981` |  vérifié dans remise.php |1 seul sejour  terminé est compté|
+| 10 |15h26|3| Création concurrence.php  pour montrer les deux scenarios | `85311ba` | (a) sans verrou, la double réservation passe ; (b) avec `BEGIN IMMEDIATE`, la seconde est refusée  ||
+| 11 |15h39|3| Reponse question 6 | `1491bdb` | ||
 
 ## Relectures croisées
 
