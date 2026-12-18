@@ -37,8 +37,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 |4ec09b9| Relecture de `Validation.php` et de la route `/devis` : rien à signaler. | — || 2 | | | |
-| 3 | | | |
+| 1 | `4ec09b9` | Relecture de `Validation.php` et de la route `/devis` : rien à signaler. | — |
+| 2 | `f4a44a0` | Relecture de `Tarif.php` (saisons, week-end, séjour minimal, `45a261f` et `0abf4f9`) et de la route `/devis` : refus « séjour minimal » cumulable avec « occupé », calcul des nuits en entiers. | — |
+| 3 | `5421fc7` | Relecture de `Annulation.php` (`f2fce2f`) et de la route `POST /annuler/@id` : seuils 14/7/2 et 28/14/4 selon la nuit d'arrivée, refus « séjour terminé » avec `>=`, montants en entiers. | — |
 
 ## Étiquettes de fin de niveau posées par moi
 

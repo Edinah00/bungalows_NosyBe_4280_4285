@@ -32,9 +32,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `1fd979e` | Relecture de `Disponibilite.php` : une seule requête SQL avec paramètres liés, bornes `<` et `>` correctes (départ et arrivée le même jour acceptés). | — |
+| 2 | `0bcacd0` | Relecture des remises (`98993c9`) et de la taxe et de l'acompte (`0bcacd0`) : calcul en entiers, remise la plus forte retenue, taxe limitée à 7 nuits, acompte arrondi au millier supérieur. | — |
+| 3 | `85311ba` | Relecture de la réservation transactionnelle (`7c3f350`) et de `concurrence.php` (`85311ba`) : `BEGIN IMMEDIATE` avant la vérification, `COMMIT` ou `ROLLBACK` dans tous les cas. | — |
 
 ## Étiquettes de fin de niveau posées par moi
 
