@@ -4,3 +4,4 @@
 # Base de données SQLite locale et fichiers temporaires
 /data/bungalows.sqlite
 /data/bungalows.sqlite-*
+test_validation.php

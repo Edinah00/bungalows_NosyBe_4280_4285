@@ -64,8 +64,11 @@ La saison se lit **uniquement sur la nuit d'arrivée** : haute saison si son coe
 Un exemple de la vie réelle : le sejour d un client se met fin aujourd hui , cela veut dire qu il ne va plus occupé le bungalow cette nuit. De ce fait, c est acceptable si un nouveau client occupe la même bungalow à partir d aujourd'hui car bungalow libre le soir.
 3. Dans l’exemple C, la remise fidélité est applicable mais écartée au profit de la remise plus forte, tandis que dans l’exemple E, elle est inapplicable car le séjour comprend une nuit de haute saison.
 4. Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits car selon les règle de gestion, le taxes n est appliqué que durant les 7 premiers jours. (2000 par jour).On pourra donc estimer que il n y avit que 2 adultes parmis les clients de cette reservation, car 7 * 2000 * 2 = 28000 
-
-
+5. Le 14 juillet est en saison moyenne : les seuils sont normaux. À 13 jours, on est dans la tranche de 7 à 13 jours, donc 30 %.
+Le 15 juillet est en haute saison : les seuils sont doublés. À 13 jours, on est dans la tranche de 4 à 13 jours, donc 70 %.
+La saison de la **nuit d'arrivée** change les seuils : en haute saison, la gérante est plus sévère, car elle revend plus difficilement le bungalow.
+7. **Sans verrou** : le client 1 vérifie, c'est libre. Le client 2 vérifie en même temps, c'est libre aussi. Puis les deux insèrent : le bungalow est réservé deux fois.
+**Avec `BEGIN IMMEDIATE`** : le client 1 bloque la base avant de vérifier. Le client 2 doit attendre. Quand le client 2 vérifie enfin, la réservation du client 1 est déjà là : il est refusé.
 
 ## Bogue le plus instructif
 
