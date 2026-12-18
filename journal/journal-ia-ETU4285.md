@@ -28,7 +28,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 7 | 12h30 | Claude (Anthropic), Claude Sonnet 5.5 | Aider à répondre à la question 2 de `NOTES.md` (arrivée le jour d'un départ) et expliquer la condition de chevauchement `arrivée1 < départ2` et `arrivée2 < départ1`, ainsi que la requête `compterConflits` | Modifiée | À compléter : réponse reformulée avec mes mots | no fini | Aucun (pas de code) |
 | 8 | 13h20 | Claude (Anthropic), Claude Sonnet 5.5 | Vérifier les cas suivant si ce sont vraiment des limites ou proposer des meilleurs cas limites pour le tableau de `NOTES.md` (niveau 1) | gardé | À compléter | À compléter (cas relancés chez moi avec la page et `curl`) | À compléter (commit de `NOTES.md`) |
 | 9 | 13h35 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les étapes de fin de niveau (relecture croisée, étiquette `niveau-1`, `git push --tags`) et l'usage de la branche `dev` | Gardée | Aucune : explication seulement | À compléter (étiquette visible sur le dépôt en ligne) | Aucun (pas de code) |
-| 10 | 13h40 | Claude (Anthropic), Claude Sonnet 5.5 | Choisir les signatures de `Tarif` à convenir avec Edinah, expliquer les attentes de la tâche 2.1, générer `src/Tarif.php` et expliquer les grandes lignes | gardée | À compléter | À compléter (prix des nuits et bornes de saison vérifiés chez moi) | `45a261f` |
+| 10 | 13h40 | Claude (Anthropic), Claude Sonnet 5.5 | Choisir les signatures de `Tarif` à convenir avec Edinah, expliquer les attentes de la tâche 2.1, générer `src/Tarif.php` et expliquer les grandes lignes | gardée | À compléter | À compléter| `45a261f` |
+| 11 | 14h00 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de la tâche 2.2 (séjour minimal, R7), générer `Tarif::sejourMinimal` et expliquer les grandes lignes | gardée  | À compléter | À compléter | `0abf4f9` |
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
