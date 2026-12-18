@@ -23,7 +23,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 11h15 | Claude (Anthropic), Claude Sonnet 5.5 | Générer `src/Validation.php` simple et fonctionnel | À compléter (gardée ou modifiée) | À compléter | À compléter (jeu d'essai du niveau 1 exécuté chez moi) | `d11fbcf` |
 | 3 | 11h20 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les grandes lignes du code de `Validation.php` pour mieux le comprendre | Gardée | Aucune : explication seulement |relecture du code ligne par ligne | Aucun (pas de code modifié) |
 | 4 | 11h40 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer la signature de `controler` : paramètres typés, `?int` et type de retour `: array` | Gardée | Aucune : explication seulement | relecture de la signature dans `Validation.php` | Aucun (pas de code modifié) |
-
+| 5 | À compléter | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de ma deuxième tâche : route `POST /devis` (squelette) | Gardée | Aucune : explication seulement | Comparaison avec le § 1.1, le § 3 et le § 2.4 de l'énoncé | Aucun (pas de code) |
+| 6 | À compléter | Claude (Anthropic), Claude Sonnet 5.5 | Générer la route `POST /devis`, la classe `src/Bungalow.php`, et expliquer les grandes lignes du code | À compléter (gardée ou modifiée) | À compléter | À compléter (page testée avec le formulaire et `curl`) | `4ec09b9` |
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
