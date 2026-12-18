@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** HASIKOLOINJANAHARY Edinah
-**Numéro étudiant :** ETU4280
-**Binôme avec :** RAKOTOZAFY Bakonimpiaro (ETU4285)
+**Nom et prénom :** RAKOTOZAFY Bakonimpiaro
+**Numéro étudiant :** ETU4285
+**Binôme avec :** HASIKOLOINJANAHARY Edinah (4280)
 
 ## Règle
 
@@ -19,10 +19,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
-
+| 1 | 11h00 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de ma première tâche : validation de la demande (R1, R3, R4, bungalow inexistant) | Gardée en partie | Parties non demandées par le TP écartées (vue, tests en terminal) | Comparaison avec l'énoncé (R1, R3, R4, § 2.4) | Aucun (pas de code) |
+| 2 | 11h15 | Claude (Anthropic), Claude Sonnet 5.5 | Générer `src/Validation.php` simple et fonctionnel | À compléter (gardée ou modifiée) | À compléter | À compléter (jeu d'essai du niveau 1 exécuté chez moi) | `d11fbcf` |
+| 3 | 11h20 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les grandes lignes du code de `Validation.php` pour mieux le comprendre | Gardée | Aucune : explication seulement |relecture du code ligne par ligne | Aucun (pas de code modifié) |
+| 4 | 11h40 | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer la signature de `controler` : paramètres typés, `?int` et type de retour `: array` | Gardée | Aucune : explication seulement | relecture de la signature dans `Validation.php` | Aucun (pas de code modifié) |
+| 5 | À compléter | Claude (Anthropic), Claude Sonnet 5.5 | Expliquer les attentes de ma deuxième tâche : route `POST /devis` (squelette) | Gardée | Aucune : explication seulement | Comparaison avec le § 1.1, le § 3 et le § 2.4 de l'énoncé | Aucun (pas de code) |
+| 6 | À compléter | Claude (Anthropic), Claude Sonnet 5.5 | Générer la route `POST /devis`, la classe `src/Bungalow.php`, et expliquer les grandes lignes du code | À compléter (gardée ou modifiée) | À compléter | À compléter (page testée avec le formulaire et `curl`) | `4ec09b9` |
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
