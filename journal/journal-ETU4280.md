@@ -20,7 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 |11h39|1|1.2, ajout Disponibilite.php(comptage conflit)|`1fd979e`|Séjour du 10 au 12 janvier, chevauche une réservation confirmée : 1 conflit, donc occupé.|Pas encore verifié , attente /devis de 1.3 de Mpiaro|
-| 2 | | | | | | |
+| 2 |12h32|1|Remplissage tableau de chevauchement à la main & réponse à la question 1 | | | |
 | 3 | | | | | | |
 
 ## Relectures croisées
