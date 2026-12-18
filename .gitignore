@@ -1,0 +1,6 @@
+# Dépendances Composer
+/vendor/
+
+# Base de données SQLite locale et fichiers temporaires
+/data/bungalows.sqlite
+/data/bungalows.sqlite-*
