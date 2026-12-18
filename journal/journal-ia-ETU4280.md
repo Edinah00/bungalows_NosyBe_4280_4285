@@ -30,11 +30,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 8 |15h33|Codex| Est ce que vous pouvez creer :concurrence.php dans lequel il y aura deux script de connxion et des bases sqlite temporaire :sans verrou , les deux demmandes verifient que le sejour est bien libre avant d'inserer |gardée| | |Relecture|85311ba |
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : Code trop long et inutile
+2. Une chose comprise grâce à elle : <> veut dire « différent de
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : 
+R9 , Le remise est 5%  si le client est sejourné au moins 2 fois et 8 % si c'est à partir de 5e fois
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [X] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.

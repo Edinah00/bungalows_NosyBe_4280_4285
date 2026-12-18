@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 |Mpiaro|Edinah|
 | 2 |Mpiaro|Edinah|
-| 3 | | |
+| 3 |Mpiaro |Edinah |
 
 ## Architecture choisie
 
