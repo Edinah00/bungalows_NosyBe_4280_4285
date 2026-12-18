@@ -26,7 +26,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 |14h40|2|Complément de /devis por les calculs de remise , taxe et sejour  | `8cc2bd5` |  vérifié | Tout a marché |
 | 6 |15h08|3| Ajout de la réservation transactionnelle (BEGIN IMMEDIATE) | `7c3f350` |  vérifié | Branchement à la route /reserver et essai de double réservation à faire |
 | 7 |15h19|3| Mis en place route POST/reserver  | `a5e3227` |  vérifié ||
-| 8 |15h26|3| Verification que la requete filtre bien (sejour anuulé et future)  | `` |  vérifié dans remise.php |1 seul sejour  terminé est compté|
+| 8 |15h26|3| Verification que la requete filtre bien (sejour anuulé et future)  | `e86b981` |  vérifié dans remise.php |1 seul sejour  terminé est compté|
+| 9 |15h26|3| Création concurrence.php  pour montrer les deux scenarios | `` | (a) sans verrou, la double réservation passe ; (b) avec `BEGIN IMMEDIATE`, la seconde est refusée  ||
+
+
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

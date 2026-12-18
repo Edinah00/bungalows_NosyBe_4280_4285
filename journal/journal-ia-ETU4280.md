@@ -27,7 +27,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5 |13h39|Claude| tâche 2.4 : calcul de la taxe et de l’acompte L’IA a aidé à écrire `src/TaxeAcompte.php` selon R11–R12.|gardée ||non verifié encore (attente route)|`0bcacd0`|
 | 6 |14h39|Claude sonnet5.5| Tâche 3.4 : réservation transactionnelle. Aide à Ecrire `Reservation.php` Le branchement à `/reserver` et les essais restent à faire. | gardée | |relecture|7c3f350|
 | 7 |14h45|Codex| Est-ce que vous pouvez commentez pour que je puisse comprendre :  Aide à commenter `Reservation.php` et à expliquer `BEGIN IMMEDIATE`, le contrôle de disponibilité, `COMMIT` et `ROLLBACK`. Le branchement à `/reserver` et les essais restent à faire.|gardée| | |Relecture|7c3f350 |
-
+| 8 |15h33|Codex| Est ce que vous pouvez creer :concurrence.php dans lequel il y aura deux script de connxion et des bases sqlite temporaire :sans verrou , les deux demmandes verifient que le sejour est bien libre avant d'inserer |gardée| | |Relecture| |
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
