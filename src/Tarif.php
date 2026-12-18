@@ -47,4 +47,31 @@ final class Tarif
         // Arrondi (0,5 vers le haut) en entiers : on ajoute la moitié du diviseur.
         return intdiv($base * self::coefSaison($nuit) * $coefWeekEnd + 5000, 10000);
     }
+
+    /**
+     * Séjour minimal exigé (R7), d'après la liste des nuits du séjour :
+     * 5 nuits si une nuit tombe entre le 24 décembre et le 1er janvier (inclus),
+     * sinon 3 nuits si une nuit est de haute saison, sinon 1 nuit.
+     * L'exigence la plus forte s'applique.
+     */
+    public static function sejourMinimal(array $nuits): int
+    {
+        $minimum = 1;
+
+        // "Au moins une nuit" : on regarde TOUTES les nuits.
+        foreach ($nuits as $nuit) {
+            $md = substr($nuit, 5);
+
+            // 24 décembre au 1er janvier, bornes incluses : c'est la plus forte, on s'arrête.
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5;
+            }
+
+            if (self::estHauteSaison($nuit)) {
+                $minimum = 3;
+            }
+        }
+
+        return $minimum;
+    }
 }
