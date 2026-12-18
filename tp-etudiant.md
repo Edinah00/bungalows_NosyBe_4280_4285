@@ -244,6 +244,7 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
 
+
 **Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
 
 ---
@@ -295,12 +296,12 @@ Autres essais :
 # 6. Bonus
 
 ## Bonus A : prochaine arrivée libre
-
+ 
 Pour un bungalow, un nombre de nuits et une date de début de recherche, trouvez la première date d'arrivée à partir de laquelle ces nuits consécutives sont libres (ou « aucune » dans un horizon d'un an). Ajoutez-la à la page.
 
 ## Bonus B : la base se défend elle-même
 
-Écrivez dans un fichier `bonus-declencheur.sql` un **déclencheur** (`TRIGGER`) SQLite qui refuse l'insertion d'une réservation `CONFIRMEE` chevauchant une autre, avec le message `CHEVAUCHEMENT`. Même un `INSERT` écrit à la main ou par un autre programme est alors contrôlé. Montrez-le avec deux `INSERT` directs.
+Écrivez dans un fichier `bonus-dec lencheur.sql` un **déclencheur** (`TRIGGER`) SQLite qui refuse l'insertion d'une réservation `CONFIRMEE` chevauchant une autre, avec le message `CHEVAUCHEMENT`. Même un `INSERT` écrit à la main ou par un autre programme est alors contrôlé. Montrez-le avec deux `INSERT` directs.
 
 **Question bonus.** Le déclencheur rend-il `BEGIN IMMEDIATE` inutile ? Argumentez.
 
