@@ -1,8 +1,9 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+
+**Nom et prénom :** HASIKOLOINJANAHARY Edinah
+**Numéro étudiant :** ETU4280
+**Binôme avec :** RAKOTOZAFY Bakonimpiaro (ETU4285)
 
 ## Règle
 
@@ -19,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
+| 1 | 11h09| Claude sonnet5.5|Impossible de rebaser sur de multiples branches|gardée|git config --unset-all branch.main.merge git branch --set-upstream-to=origin/main main git pull|Pull a marché| |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
