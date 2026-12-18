@@ -24,7 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 |13h39|2|Calcul des remises de durée et de fidélité (R8–R10) | `98993c9` | Non vérifié | Branchement à `/devis` en attente du calcul des tarifs |
 | 4 |13h58|2|Calcul de la taxe de séjour et de l’acompte (R11–R12) | `0bcacd0` | Non vérifié | Branchement à `/devis` et vérification des exemples à faire |
 | 5 |14h40|2|Complément de /devis por les calculs de remise , taxe et sejour  | `8cc2bd5` |  vérifié | Tout a marché |
-
+| 6 |15h08|3| Ajout de la réservation transactionnelle (BEGIN IMMEDIATE) | `` | Non vérifié | Branchement à la route /reserver et essai de double réservation à faire |
 
 ## Relectures croisées
 
