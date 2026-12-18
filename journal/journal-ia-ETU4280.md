@@ -21,8 +21,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11h09| Claude sonnet5.5|Impossible de rebaser sur de multiples branches|gardée|git config --unset-all branch.main.merge git branch --set-upstream-to=origin/main main git pull|Pull a marché|81f7e58|
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 2 |11h20|Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d'un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 3 |11h25 |Claude sonnet5.5|id <> :ignore ,je ne comprends pas ça|gardée| | |`1fd979e` |
+| 4 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 5 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 6 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
+| 7 ||Codex| Generer une classe simple de Disponibilie.php |modifiée |Des requete bizarre en qq chose d un peu plus simple|non verifié encore (attente route)|`1fd979e`|
 
 ## Bilan personnel (trois à cinq lignes)
 
